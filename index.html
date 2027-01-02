@@ -1,11 +1,11 @@
 <!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Zárt bemutató</title><link rel="icon" href="data:,">
 <style>html{background:#070d0a;color:#f3efe8;font:17px/1.5 -apple-system,system-ui,sans-serif}body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;padding:24px;box-sizing:border-box}i{display:block;width:220px;height:4px;background:#ffffff22;border-radius:4px;margin:18px auto;overflow:hidden}b{display:block;height:100%;width:0;background:#1f9d57}</style></head>
 <body><div><div id="s">A bemutató betöltése…</div><i><b id="b"></b></i></div><script>
-(async()=>{const ZK='zk-'+location.pathname.split('/')[1],V='1798863448',s=document.getElementById('s'),b=document.getElementById('b'),hiba=x=>{s.textContent=x;b.parentNode.remove()};let k;
+(async()=>{const ZK='zk-'+location.pathname.split('/')[1],V='1798865508',s=document.getElementById('s'),b=document.getElementById('b'),hiba=x=>{s.textContent=x;b.parentNode.remove()};let k;
 try{const m=/^#k=([\w-]{43})$/.exec(location.hash);if(m){k=m[1];try{localStorage.setItem(ZK,k)}catch(e){}history.replaceState(null,'',location.pathname+location.search)}else try{k=localStorage.getItem(ZK)}catch(e){}
 if(!k)return hiba('Ez egy zárt bemutató. A kapott teljes linkkel nyílik meg.');
 let c=null,r=null;try{c=await caches.open(ZK);r=await c.match('d.bin?'+V)}catch(e){}
-let d;if(r)d=new Uint8Array(await r.arrayBuffer());else{r=await fetch('d.bin?'+V);if(!r.ok)throw Error(r.status);const N=10530294,o=r.body.getReader(),l=[];let n=0;for(;;){const q=await o.read();if(q.done)break;l.push(q.value);n+=q.value.length;b.style.width=Math.min(100,n/N*100)+'%'}
+let d;if(r)d=new Uint8Array(await r.arrayBuffer());else{r=await fetch('d.bin?'+V);if(!r.ok)throw Error(r.status);const N=10530817,o=r.body.getReader(),l=[];let n=0;for(;;){const q=await o.read();if(q.done)break;l.push(q.value);n+=q.value.length;b.style.width=Math.min(100,n/N*100)+'%'}
 d=new Uint8Array(n);n=0;for(const q of l){d.set(q,n);n+=q.length}try{if(c){for(const x of await c.keys())await c.delete(x);await c.put('d.bin?'+V,new Response(d.slice()))}}catch(e){}}
 const q=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);let z;
 try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},q,d.subarray(12))}catch(e){try{localStorage.removeItem(ZK)}catch(e){}return hiba('Ezzel a linkkel nem nyitható meg. Kérd el újra a teljes linket.')}
