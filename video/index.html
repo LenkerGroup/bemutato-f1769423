@@ -4,7 +4,7 @@
 (async()=>{const ZK='zk-'+location.pathname.split('/')[1],$=x=>document.getElementById(x),hiba=x=>{$('s').textContent=x;$('b').parentNode.remove()};let k;
 try{const m=/^#k=([\w-]{43})$/.exec(location.hash);if(m){k=m[1];try{localStorage.setItem(ZK,k)}catch(e){}history.replaceState(null,'',location.pathname)}else try{k=localStorage.getItem(ZK)}catch(e){}
 if(!k)return hiba('Ez egy zárt film. A kapott teljes linkkel nyílik meg.');
-const r=await fetch('f.bin?1798621624');if(!r.ok)throw Error(r.status);const o=r.body.getReader(),d=new Uint8Array(34702072);let n=0;for(;;){const q=await o.read();if(q.done)break;d.set(q.value,n);n+=q.value.length;$('b').style.width=n/34702072*100+'%'}
+const r=await fetch('f.bin?1798863658');if(!r.ok)throw Error(r.status);const o=r.body.getReader(),d=new Uint8Array(34706855);let n=0;for(;;){const q=await o.read();if(q.done)break;d.set(q.value,n);n+=q.value.length;$('b').style.width=n/34706855*100+'%'}
 const q=await crypto.subtle.importKey('raw',Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);let z;
 try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.subarray(0,12)},q,d.subarray(12))}catch(e){try{localStorage.removeItem(ZK)}catch(e){}return hiba('Ezzel a linkkel nem nyitható meg. Kérd el újra a teljes linket.')}
 $('v').src=URL.createObjectURL(new Blob([z],{type:'video/mp4'}));$('a').href='../#k='+k;$('t').hidden=true;$('v').hidden=$('a').hidden=$('p').hidden=false;$('v').play().catch(()=>{const v=$('v');v.currentTime=3;v.addEventListener('play',()=>{v.currentTime=0},{once:true})})
